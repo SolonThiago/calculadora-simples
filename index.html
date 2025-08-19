@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Semântica</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header, nav, main, section, article, aside, footer {
+            padding: 1rem;
+            margin: 0.5rem;
+            border-radius: 8px;
+        }
+
+        header, footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+        }
+
+        nav {
+            background: #555;
+            color: white;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        section, article, aside {
+            background: white;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode section, 
+        body.dark-mode aside,
+        body.dark-mode article {
+            background-color: #555;
+            color: white;
+            border: 1px solid #333; 
+        }
+
+        blockquote {
+            border-left: 4px solid #555;
+            padding: 0.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>
+            Minha Página Semântica
+        </h1>
+    </header>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#artigos">Artigos</a>
+        <a href="#ferramentas">Ferramentas</a>
+    </nav>
+
+    <main id="inicio">
+        <section id="artigos">
+            <h2>Artigos</h2>
+            <article>
+                <h3>
+                    HTML Semântico
+                </h3>
+                <p>
+                    Usar tags corretas deixa o seu site mais organizadoe acessível.
+                </p>
+            </article>
+            <article>
+                <h3>
+                    CSS Básico
+                </h3>
+                <p>
+                    Com poucas linhas de código você pode deixar a página mais bonita.
+                </p>
+            </article>
+        </section>
+
+        <aside>
+            <h2>
+                Extra
+            </h2>
+            <p>
+                Este é um conteúdo complementar <code style="font-size: 20px;">&lt;aside&gt;</code>
+            </p>
+        </aside>
+
+        <section id="ferramentas">
+            <h2>Ferramentas</h2>
+            <button onclick="alternarTema()">Alternar Tema</button>
+            <button onclick="gerarCitacao()">Gerar Citação</button>
+            <blockquote id="citacao"></blockquote>
+            <p id="autor"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="ano"></span> - SolonDev | Todos os direitos resevados.</p>
+    </footer>
+
+    <script>
+        // Função 1: alternar tema claro/escuro.
+
+        function alternarTema() {
+            document.body.classList.toggle("dark-mode");
+        }
+
+        // função 2: gerador de citações.
+
+        const citacoes = [
+            {texto: "A simplicidade é o ultima grau de sofisticação.", autor: "Leonardo da Vinci"},
+            {texto: "Primeiro faça funcionar,depois faça melhor.", autor: "Kent Beck"},
+            {texto: "Detalhes fazem a diferença.", autor: "Solon Thiago"}
+        ];
+
+        function gerarCitacao() {
+            const i = Math.floor(Math.random() * citacoes.length);
+            document.getElementById("citacao").textContent = '"' + citacoes[i].texto + '"';
+            document.getElementById("autor").textContent = "- " + citacoes[i].autor;
+        }
+
+        // Ano no rodapé
+
+        document.getElementById("ano").textContent = new Date().getFullYear();
+    </script>
+    
+</body>
+</html>
